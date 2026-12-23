@@ -18,6 +18,30 @@ The rest of the design falls out of three constraints:
 
 And plan-first, always, with a single agent doing the work end to end — because the expensive failure mode of agentic coding isn't slow work, it's confident quick fixes that quietly fight the architecture.
 
+## Install as a skill (no copy-pasting)
+
+The `project-standards` skill sets up a repo for you: it inspects the code, asks what it cannot find out, shows the files it will add, and waits for approval. It works with Claude Code, Codex and OpenCode, and needs Node.js 22.20 or later.
+
+Install it once per developer, for all their projects:
+
+```
+npx skills add git@github.com:Dexterous-Technology/new-project-agent-rules.git --skill project-standards -g -a claude-code -a codex -a opencode
+```
+
+Then open any project and tell the agent:
+
+| To | Say |
+|---|---|
+| Set up a repo | "Set up our project standards in this repo" |
+| Bring in newer shared rules | "Update the project standards in this repo" |
+| Get a report, no changes | "Audit this repo against our project standards" |
+
+Get the latest skill with `npx skills update project-standards -g`, then ask for the update in each project. Developers who only work in a repo that is already set up do not need the skill: the rules are in its `AGENTS.md`.
+
+When you change the shared rules in `skills/project-standards/templates/AGENTS.template.md`, raise the version in its first line.
+
+The `repo-template/` below is the older copy-by-hand setup. It has different rules (a single agent, no workers), so use one or the other in a repo.
+
 ## What's here
 
 ```
